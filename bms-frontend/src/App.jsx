@@ -1,9 +1,30 @@
+import { Route, Routes } from "react-router-dom"
+import Headers from "./components/shared/Header"
+import Footer from "./components/shared/Footer"
+import HomePage from "./pages/HomePage"
+import Movies from "./pages/Movies"
+import MovieDetail from "./pages/MovieDetail"
+import Profile from "./pages/Profile"
+import Orders from "./pages/Orders"
 
 function App() {
 
   return (
     <>
-      <h1 className="text-center text-4xl mt-10 underline">Welcome to BookMyScreen</h1>
+      <div className="flex flex-col min-h-screen">
+          <Headers />
+        <main className="flex-grow">
+          <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/movies" element={<Movies/>} />
+          <Route path="/movies/:id" element={<MovieDetail/>} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/orders" element={<Orders />} />
+          <Route path="/contact" element={<h1>Contact</h1>} />
+          </Routes>
+        </main>
+          <Footer/>
+      </div>
     </>
   )
 }
