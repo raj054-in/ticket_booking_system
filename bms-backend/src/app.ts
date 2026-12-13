@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import cookieParser from "cookie-parser";
+import routes from "./routes/intex";
+import { errorMiddleware } from "./middleware/error.middleware";
 
 dotenv.config();
 
@@ -16,6 +18,8 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 
+app.use('/api/v1', routes);
+
 
 // Global error handler (MUST be after all routes)
 
@@ -24,5 +28,7 @@ app.get("/", (_, res) => {
     message: "Welcome to BookMyScreen API",
   });
 });
+
+app.use(errorMiddleware);
 
 export default app;
