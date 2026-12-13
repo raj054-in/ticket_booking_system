@@ -1,12 +1,14 @@
 // seed/showSeeder.ts
 import mongoose from "mongoose";
 import dayjs from "dayjs";
-import { MovieModel } from "../modules/movie/movie.model";
+import dotenv from "dotenv";
+import { MovieModel } from "../modules/movies/movies.model";
 import { TheaterModel } from "../modules/theater/theater.model";
 import { ShowModel } from "../modules/show/show.model";
-import { config } from "../config/config";
+import { connectDb } from "../config/db";
 import { generateSeatLayout } from "../utils/index"
 
+dotenv.config();
 
 const generatePriceMap = () =>
   new Map([
@@ -95,10 +97,8 @@ export const seedShow = async () => {
   console.log("✅ Show seeding completed for selected movies in West Bengal.");
 };
 
-mongoose
-  .connect(config.databaseUrl as string)
+connectDb()
   .then(async () => {
-    console.log("DB connected");
     await ShowModel.deleteMany({});
     console.log("🧹 Existing shows deleted.");
     await seedShow();

@@ -1,15 +1,11 @@
-import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { TheaterModel } from "../modules/theater/theater.model";
-import { config } from "../config/config";
+import { connectDb } from "../config/db";
 
 dotenv.config();
 
-mongoose
-  .connect(config.databaseUrl as string)
+connectDb()
   .then(async () => {
-    console.log("Connected to MongoDB ✅");
-
     const cities = [
       {
         name: "Mumbai",

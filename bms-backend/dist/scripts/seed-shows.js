@@ -7,11 +7,13 @@ exports.seedShow = void 0;
 // seed/showSeeder.ts
 const mongoose_1 = __importDefault(require("mongoose"));
 const dayjs_1 = __importDefault(require("dayjs"));
-const movie_model_1 = require("../modules/movie/movie.model");
+const dotenv_1 = __importDefault(require("dotenv"));
+const movies_model_1 = require("../modules/movies/movies.model");
 const theater_model_1 = require("../modules/theater/theater.model");
 const show_model_1 = require("../modules/show/show.model");
-const config_1 = require("../config/config");
+const db_1 = require("../config/db");
 const index_1 = require("../utils/index");
+dotenv_1.default.config();
 const generatePriceMap = () => new Map([
     ["PREMIUM", 510],
     ["EXECUTIVE", 290],
@@ -44,7 +46,7 @@ const seedShow = async () => {
     //  const movies = await MovieModel.find({});
     //  const theatres = await TheaterModel.find({});
     const movieIds = ["68e224451aeabaafaa43ac58", "68e224451aeabaafaa43ac57"];
-    const movies = await movie_model_1.MovieModel.find({ _id: { $in: movieIds } });
+    const movies = await movies_model_1.MovieModel.find({ _id: { $in: movieIds } });
     const theatres = await theater_model_1.TheaterModel.find({ state: "West Bengal" });
     if (!movies.length || !theatres.length) {
         console.error("Movies or theatres not found. Please check IDs or state name.");
@@ -81,10 +83,8 @@ const seedShow = async () => {
     console.log("✅ Show seeding completed for selected movies in West Bengal.");
 };
 exports.seedShow = seedShow;
-mongoose_1.default
-    .connect(config_1.config.databaseUrl)
+(0, db_1.connectDb)()
     .then(async () => {
-    console.log("DB connected");
     await show_model_1.ShowModel.deleteMany({});
     console.log("🧹 Existing shows deleted.");
     await (0, exports.seedShow)();

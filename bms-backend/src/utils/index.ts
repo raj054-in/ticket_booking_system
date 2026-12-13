@@ -1,5 +1,5 @@
 import { Types } from "mongoose";
-import { IMovie } from "../modules/movie/movie.interface";
+import { IMovie } from "../modules/movies/movies.interface";
 import { IShow } from "../modules/show/show.interface";
 import { IThreater } from "../modules/theater/theater.interface";
 
@@ -30,7 +30,7 @@ export const generateSeatLayout = () => {
       price: 510,
       seats: Array.from({ length: 10 }, (_, i) => ({
         number: i + 1,
-        status: "AVAILABLE",
+        status: "AVAILABLE" as const,
       })),
     },
     {
@@ -39,7 +39,7 @@ export const generateSeatLayout = () => {
       price: 290,
       seats: Array.from({ length: 20 }, (_, i) => ({
         number: i + 1,
-        status: "AVAILABLE",
+        status: "AVAILABLE" as const,
       })),
     },
     {
@@ -48,7 +48,7 @@ export const generateSeatLayout = () => {
       price: 290,
       seats: Array.from({ length: 20 }, (_, i) => ({
         number: i + 1,
-        status: "AVAILABLE",
+        status: "AVAILABLE" as const,
       })),
     },
     {
@@ -57,7 +57,7 @@ export const generateSeatLayout = () => {
       price: 290,
       seats: Array.from({ length: 20 }, (_, i) => ({
         number: i + 1,
-        status: "AVAILABLE",
+        status: "AVAILABLE" as const,
       })),
     },
     {
@@ -66,7 +66,7 @@ export const generateSeatLayout = () => {
       price: 180,
       seats: Array.from({ length: 20 }, (_, i) => ({
         number: i + 1,
-        status: "AVAILABLE",
+        status: "AVAILABLE" as const,
       })),
     },
   ];
