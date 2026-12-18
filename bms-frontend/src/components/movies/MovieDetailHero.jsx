@@ -32,7 +32,7 @@ const MovieDetailHero = ({ movie }) => {
             <span>{movie.duration}</span>
             <span>{movie.certificate}</span>
             <span>{movie.language}</span>
-            <span>Released {movie.releaseDate}</span>
+            <span>Released {movie.releaseDateLabel}</span>
           </div>
         </div>
       </div>

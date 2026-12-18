@@ -28,28 +28,11 @@ const fixedTimeSlots = [
     { start: "07:30 PM", end: "10:00 PM" },
     { start: "10:30 PM", end: "01:00 AM" },
 ];
-const toDateWithTime = (baseDate, timeStr) => {
-    return (0, dayjs_1.default)(baseDate)
-        .hour((0, dayjs_1.default)(timeStr, ["hh:mm A"]).hour())
-        .minute((0, dayjs_1.default)(timeStr, ["hh:mm A"]).minute())
-        .second(0)
-        .toDate();
-};
 const seedShow = async () => {
-    // NOTE:
-    // First seed your movies and then theaters.
-    // After that, select any two movies for which you want to create shows
-    // and paste their IDs in the movieIds array below.
-    // Also, pass your current state (e.g., "West Bengal") to filter theatres.
-    // This setup is only for testing purposes to avoid creating shows for all movies.
-    // Otherwise, you can also do the things below commented if you want to create shows for all movies and states
-    //  const movies = await MovieModel.find({});
-    //  const theatres = await TheaterModel.find({});
-    const movieIds = ["68e224451aeabaafaa43ac58", "68e224451aeabaafaa43ac57"];
-    const movies = await movies_model_1.MovieModel.find({ _id: { $in: movieIds } });
+    const movies = await movies_model_1.MovieModel.find().limit(2);
     const theatres = await theater_model_1.TheaterModel.find({ state: "West Bengal" });
     if (!movies.length || !theatres.length) {
-        console.error("Movies or theatres not found. Please check IDs or state name.");
+        console.error("Movies or theaters not found. Seed movies and West Bengal theaters first.");
         return;
     }
     const today = (0, dayjs_1.default)().startOf("day");
@@ -61,8 +44,6 @@ const seedShow = async () => {
                 const numShows = Math.floor(Math.random() * 3) + 2; // 2–4 shows
                 const selectedSlots = fixedTimeSlots.slice(0, numShows);
                 for (const slot of selectedSlots) {
-                    const startTime = toDateWithTime(showDate.toDate(), slot.start);
-                    const endTime = toDateWithTime(showDate.toDate(), slot.end);
                     const newShow = new show_model_1.ShowModel({
                         movie: movie._id,
                         theater: theatre._id,

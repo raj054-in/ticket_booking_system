@@ -7,7 +7,7 @@ const MovieShowtimes = ({ theatre, selectedShowtimeId, onSelectShowtime }) => {
       </div>
       <div className="flex flex-wrap gap-3">
         {theatre.showtimes.map((showtime) => {
-          const showtimeKey = `${theatre.id}-${showtime.id}`;
+          const showtimeKey = showtime.id;
           const isSelected = selectedShowtimeId === showtimeKey;
 
           return (
@@ -15,7 +15,14 @@ const MovieShowtimes = ({ theatre, selectedShowtimeId, onSelectShowtime }) => {
               key={showtimeKey}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => onSelectShowtime({ theatre, showtime, showtimeKey })}
+              onClick={() =>
+                onSelectShowtime({
+                  theatre,
+                  showtime,
+                  showtimeKey,
+                  showId: showtime.id,
+                })
+              }
               className={`min-w-[108px] rounded-lg border px-3 py-2 text-left transition ${
                 isSelected
                   ? "border-pink-500 bg-pink-50 text-pink-700 ring-2 ring-pink-100"

@@ -1,9 +1,15 @@
 import { useMemo, useState } from "react";
-import { allMovies, languages, movies as nowShowingMovies } from "../utils/constants";
 import MoviesCard from "../components/movies/MoviesCard";
 import MoviesFilter from "../components/movies/MoviesFilter";
+import { useMovies } from "../hooks/bookingApi";
+import { toMoviePresentation } from "../utils/moviePresentation";
 
 const Movies = () => {
+  const { data: responseMovies = [], isLoading, isError, error, refetch } = useMovies();
+  const allMovies = useMemo(
+    () => responseMovies.map(toMoviePresentation),
+    [responseMovies],
+  );
   const [activeTab, setActiveTab] = useState("nowShowing");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFilters, setSelectedFilters] = useState({
@@ -13,39 +19,45 @@ const Movies = () => {
   });
 
   const movieGroups = useMemo(() => {
-    const nowShowingIds = new Set(nowShowingMovies.map((movie) => movie.id));
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
     return {
-      nowShowing: allMovies.filter((movie) => nowShowingIds.has(movie.id)),
-      comingSoon: allMovies.filter((movie) => !nowShowingIds.has(movie.id)),
+      nowShowing: allMovies.filter(
+        (movie) =>
+          movie.releaseDateTimestamp === null ||
+          movie.releaseDateTimestamp <= today.getTime(),
+      ),
+      comingSoon: allMovies.filter(
+        (movie) => movie.releaseDateTimestamp > today.getTime(),
+      ),
     };
-  }, []);
+  }, [allMovies]);
 
   const filterGroups = useMemo(() => {
     const genres = [
-      ...new Set(allMovies.flatMap((movie) => movie.genre.split("/"))),
+      ...new Set(allMovies.flatMap((movie) => movie.genres)),
     ].sort();
     const ages = [...new Set(allMovies.map((movie) => movie.age))].sort();
     const availableLanguages = [
-      ...new Set([
-        ...languages,
-        ...allMovies.flatMap((movie) => movie.languages.split(", ")),
-      ]),
+      ...new Set(allMovies.flatMap((movie) => movie.languages.split(", ").filter(Boolean))),
     ].sort();
 
     return [
       { key: "languages", label: "Languages", options: availableLanguages },
-      { key: "genres", label: "Genres", options: genres },
+      ...(genres.length > 0
+        ? [{ key: "genres", label: "Genres", options: genres }]
+        : []),
       { key: "ages", label: "Age rating", options: ages },
-    ];
-  }, []);
+    ].filter((group) => group.options.length > 0);
+  }, [allMovies]);
 
   const visibleMovies = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
 
     return movieGroups[activeTab].filter((movie) => {
-      const movieLanguages = movie.languages.split(", ");
-      const movieGenres = movie.genre.split("/");
+      const movieLanguages = movie.languages.split(", ").filter(Boolean);
+      const movieGenres = movie.genres;
       const matchesSearch =
         !normalizedSearch || movie.title.toLowerCase().includes(normalizedSearch);
       const matchesLanguages =
@@ -144,7 +156,24 @@ const Movies = () => {
               </span>
             </div>
 
-            {visibleMovies.length > 0 ? (
+            {isLoading ? (
+              <p role="status" className="rounded-xl bg-white px-6 py-16 text-center text-gray-600 shadow-sm">
+                Loading movies...
+              </p>
+            ) : isError ? (
+              <div role="alert" className="rounded-xl bg-white px-6 py-16 text-center shadow-sm">
+                <p className="text-sm text-red-700">
+                  {error.message || "Unable to load movies."}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => refetch()}
+                  className="mt-4 rounded-md bg-pink-500 px-4 py-2 text-sm font-medium text-white hover:bg-pink-600"
+                >
+                  Try again
+                </button>
+              </div>
+            ) : visibleMovies.length > 0 ? (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {visibleMovies.map((movie) => (
                   <MoviesCard

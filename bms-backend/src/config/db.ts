@@ -1,3 +1,4 @@
+import dns from "node:dns";
 import mongoose from "mongoose";
 
 export const connectDb = async function connectDb() {
@@ -13,6 +14,7 @@ export const connectDb = async function connectDb() {
     }
 
     try {
+        dns.setServers(["1.1.1.1", "8.8.8.8"]);
         await mongoose.connect(mongoUri);
         console.log("Connected to the MongoDB server");
     } catch (error) {

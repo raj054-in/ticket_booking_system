@@ -10,19 +10,21 @@ const MovieTheatres = ({ theatres, selectedShowtimeId, onSelectShowtime }) => {
         <span className="text-sm text-gray-500">{theatres.length} theatres</span>
       </div>
 
-      <div className="space-y-4">
-        {theatres.map((theatre) => (
+      {theatres.length === 0 ? (
+        <p className="rounded-xl bg-white p-5 text-sm text-gray-600">
+          No showtimes are available for this date.
+        </p>
+      ) : (
+        <div className="space-y-4">
+          {theatres.map((theatre) => (
           <article key={theatre.id} className="rounded-xl bg-white p-5 shadow-sm">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
               <div>
                 <h3 className="font-semibold text-gray-900">{theatre.name}</h3>
                 <p className="mt-1 text-sm text-gray-500">
-                  {theatre.location}, {theatre.city} · {theatre.distance}
+                  {[theatre.location, theatre.city].filter(Boolean).join(", ")}
                 </p>
               </div>
-              <span className="w-fit rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
-                {theatre.cancellation}
-              </span>
             </div>
 
             <MovieShowtimes
@@ -31,8 +33,9 @@ const MovieTheatres = ({ theatres, selectedShowtimeId, onSelectShowtime }) => {
               onSelectShowtime={onSelectShowtime}
             />
           </article>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 };

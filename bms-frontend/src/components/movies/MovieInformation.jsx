@@ -6,16 +6,20 @@ const MovieInformation = ({ movie }) => {
       </h2>
       <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-gray-500">Director</dt>
-          <dd className="mt-1 font-medium text-gray-900">{movie.director}</dd>
-        </div>
-        <div>
           <dt className="text-gray-500">Language</dt>
           <dd className="mt-1 font-medium text-gray-900">{movie.language}</dd>
         </div>
         <div>
-          <dt className="text-gray-500">Cast</dt>
-          <dd className="mt-1 font-medium text-gray-900">{movie.cast.join(", ")}</dd>
+          <dt className="text-gray-500">Duration</dt>
+          <dd className="mt-1 font-medium text-gray-900">{movie.duration}</dd>
+        </div>
+        <div>
+          <dt className="text-gray-500">Certification</dt>
+          <dd className="mt-1 font-medium text-gray-900">{movie.certificate}</dd>
+        </div>
+        <div>
+          <dt className="text-gray-500">Release date</dt>
+          <dd className="mt-1 font-medium text-gray-900">{movie.releaseDateLabel}</dd>
         </div>
         <div>
           <dt className="text-gray-500">Available formats</dt>

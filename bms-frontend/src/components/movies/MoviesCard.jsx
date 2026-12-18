@@ -24,9 +24,11 @@ const MoviesCard = ({ movie, isComingSoon }) => {
         <h3 className="truncate text-base font-semibold text-gray-900" title={movie.title}>
           {movie.title}
         </h3>
-        <p className="mt-1 truncate text-sm text-gray-500" title={movie.genre}>
-          {movie.genre.replaceAll("/", ", ")}
-        </p>
+        {movie.genre ? (
+          <p className="mt-1 truncate text-sm text-gray-500" title={movie.genre}>
+            {movie.genre.replaceAll("/", ", ")}
+          </p>
+        ) : null}
         <div className="mt-3 flex items-center justify-between gap-2 text-xs text-gray-500">
           <span className="truncate" title={movie.languages}>
             {movie.languages}
@@ -39,7 +41,7 @@ const MoviesCard = ({ movie, isComingSoon }) => {
           to={`/movies/${movie.id}`}
           className="mt-4 block w-full rounded-md bg-pink-500 px-3 py-2 text-center text-sm font-medium text-white transition hover:bg-pink-600"
         >
-          {isComingSoon ? "Notify me" : "Book tickets"}
+          {isComingSoon ? "Coming soon" : "View showtimes"}
         </Link>
       </div>
     </article>
